@@ -53,13 +53,13 @@
                 step.value = 'done';
                 emit('success');
             } else {
-                addLog(t('d1Migration.logMigrateFailed', { message: result.message }), 'error');
+                const failMessage = result.error || result.message || t('d1Migration.migrateFailed');            addLog(t('d1Migration.logMigrateFailed', { message: failMessage }), 'error');
                 if (result.details && Array.isArray(result.details)) {
                     result.details.forEach((err) =>
                         addLog(t('d1Migration.logErrorDetail', { detail: err }), 'error')
                     );
                 }
-                throw new Error(result.message || t('d1Migration.migrateFailed'));
+                throw new Error(failMessage);
             }
         } catch (err) {
             step.value = 'error';
